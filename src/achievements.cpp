@@ -33,7 +33,7 @@ achievementscreen::achievementscreen(void)
 	boolforachievements[get32000bp] = (scores.bloodpoints >= 32000);
 	boolforachievements[hit50greatskillchecks] = (scores.greatskillcheckhit >= 50);
 	boolforachievements[hit100greatskillchecks] = (scores.greatskillcheckhit >= 100);
-	boolforachievements[hit500greatskillchecks] = (scores.greatskillcheckhit >= 5000);
+	boolforachievements[hit500greatskillchecks] = (scores.greatskillcheckhit >= 500);
 	boolforachievements[fail50skillchecks] = (scores.skillchecksmissed >= 50);
 	boolforachievements[fail100skillchecks] = (scores.skillchecksmissed >= 100);
 	boolforachievements[fail500skillchecks] = (scores.skillchecksmissed >= 500);
