@@ -84,7 +84,7 @@ void skillcheckscreen::render(void)
 	DrawTexturePro(
 			background,
 			Rectangle {0, 0, (float)background.width, (float)background.height},
-			Rectangle {0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()},
+			Rectangle {0, 0, (float)screenWidth, (float)screenHeight},
 			Vector2 {0, 0},
 			0.0f,
 			WHITE

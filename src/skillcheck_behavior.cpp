@@ -8,14 +8,14 @@
 Vector2 SkillCheck::GetMiddle(void)
 {
 	Vector2 v;
-	v.x = GetScreenWidth()/2;
-	v.y = GetScreenHeight()/2;
+	v.x = screenWidth/2;
+	v.y = screenHeight/2;
 	return v;
 }
 
 void SkillCheck::DrawCircle(void)
 {
-	DrawCircleLinesV(GetMiddle(), radius, WHITE);
+	DrawRing(GetMiddle(), radius - 0.5f, radius + 0.5f, 0, 360, 72, WHITE);
 }
 
 void SkillCheck::DrawNeedle(void)

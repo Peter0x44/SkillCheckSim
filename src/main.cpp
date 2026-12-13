@@ -6,6 +6,7 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten/emscripten.h>
+#include <emscripten/html5.h>
 #endif
 
 #include "skillcheck.h"
@@ -37,14 +38,42 @@ void LoadAssets(void); //LOAD ASSET FUNCTION, FURTHER DOWN
 
 void UnloadAssets(void); //UNLOAD ASSET FUNCTION, FURTHER DOWN
 
+#ifdef __EMSCRIPTEN__
+// Draw at the real resolution of the display, so the browser doesn't have to stretch the canvas
+Camera2D GetWebCamera(void)
+{
+	double width, height;
+	emscripten_get_element_css_size("#canvas", &width, &height);
+	const double dpi = emscripten_get_device_pixel_ratio();
+	const int pixelWidth = std::lround(width * dpi);
+	const int pixelHeight = std::lround(height * dpi);
+	if (pixelWidth > 0 && pixelHeight > 0 && (pixelWidth != GetScreenWidth() || pixelHeight != GetScreenHeight()))
+		SetWindowSize(pixelWidth, pixelHeight);
+
+	Camera2D camera = {};
+	camera.zoom = (float)GetScreenWidth() / screenWidth;
+	SetMouseScale(1.0f / camera.zoom, 1.0f / camera.zoom);
+	return camera;
+}
+#endif
+
 void MainLoop(void)
 {
+#ifdef __EMSCRIPTEN__
+		const Camera2D camera = GetWebCamera();
+#endif
 		currentstate->logic();
 
 		BeginDrawing(); //DRAWNS TO SCREEN
 
 			ClearBackground(GRAY); //BACKGROUND SET TO GRAY
+#ifdef __EMSCRIPTEN__
+			BeginMode2D(camera);
+#endif
 			currentstate->render();
+#ifdef __EMSCRIPTEN__
+			EndMode2D();
+#endif
 
 		EndDrawing(); //FINISHES DRAWING TO SCREEN
 		changestate();
@@ -83,6 +112,9 @@ void LoadAssets(void)
 	achievementsbackground = LoadTexture("assets/bg3.png"); //LOADS TEXTURES FROM ASSETS
 	background = LoadTexture("assets/bg.png");
 	achievementsheet = LoadTexture("assets/achievementsheet.png");
+	SetTextureFilter(helpbackground, TEXTURE_FILTER_BILINEAR);
+	SetTextureFilter(background, TEXTURE_FILTER_BILINEAR);
+	SetTextureFilter(achievementsheet, TEXTURE_FILTER_BILINEAR);
 
 	greatSkillCheck = LoadSound("assets/src_audio_great.mp3");
 	skillCheckWarning = LoadSound("assets/src_audio_advertise2.mp3"); //LOADS EVERY SOUND FROM ASSETS FOLDER
@@ -94,7 +126,13 @@ void LoadAssets(void)
 	DBDClick3 = LoadSound("assets/buttonclick3.mp3");
 	DBDClick4 = LoadSound("assets/buttonclick4.mp3");
 
-	Roboto = LoadFont("assets/Roboto-Light.ttf"); //LOADS FONT FROM ASSETS
+#ifdef __EMSCRIPTEN__
+	const float dpi = emscripten_get_device_pixel_ratio();
+#else
+	const float dpi = GetWindowScaleDPI().x;
+#endif
+	Roboto = LoadFontEx("assets/Roboto-Light.ttf", 32 * dpi, nullptr, 0); //LOADS FONT FROM ASSETS
+	SetTextureFilter(Roboto.texture, TEXTURE_FILTER_BILINEAR); // It's drawn smaller than it's loaded, and looks jagged without this
 	GuiLoadStyle("assets/lol10.rgs");
 	GuiSetFont(Roboto);
 	GuiSetStyle(DEFAULT, TEXT_SIZE, 22);
