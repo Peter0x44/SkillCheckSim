@@ -242,8 +242,7 @@ void skillcheckscreen::SkillCheckLogic(void)
 
 		if (moveSkillCheck)
 		{
-			// healing skillchecks apparently take 1.2 seconds
-			state.rotation += GetFrameTime() * 360.0f/1.2f;
+			state.rotation += GetFrameTime() * 360.0f/skillCheck->TurnTime();
 		}
 	}
 }

@@ -29,6 +29,9 @@ public:
 	virtual void OnGreat(void) = 0;
 	virtual void OnMiss(void) = 0;
 
+	// Seconds the needle takes to do a full turn
+	virtual float TurnTime(void) = 0;
+
 	SkillCheck(SkillCheckState& state_) : state(state_) {}
 	virtual ~SkillCheck(void) = default;
 protected:
@@ -49,6 +52,8 @@ class GeneratorSkillCheck : public SkillCheck
 	void OnGood(void) override;
 	void OnGreat(void) override;
 	void OnMiss(void) override;
+
+	float TurnTime(void) override { return 1.1f; }
 };
 
 class HealingSkillCheck : public SkillCheck
@@ -61,6 +66,8 @@ class HealingSkillCheck : public SkillCheck
 	void OnGood(void) override;
 	void OnGreat(void) override;
 	void OnMiss(void) override;
+
+	float TurnTime(void) override { return 1.2f; }
 };
 
 class HexRuinSkillCheck : public SkillCheck
@@ -73,6 +80,8 @@ class HexRuinSkillCheck : public SkillCheck
 	void OnGood(void) override;
 	void OnGreat(void) override;
 	void OnMiss(void) override;
+
+	float TurnTime(void) override { return 1.1f; }
 };
 
 class DecisiveStrikeSkillCheck : public SkillCheck
@@ -85,4 +94,6 @@ class DecisiveStrikeSkillCheck : public SkillCheck
 	void OnGood(void) override;
 	void OnGreat(void) override;
 	void OnMiss(void) override;
+
+	float TurnTime(void) override { return 1.1f; }
 };
