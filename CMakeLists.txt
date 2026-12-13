@@ -20,7 +20,8 @@ endif ()
 
 
 if (EMSCRIPTEN)
-	add_link_options(-sUSE_GLFW=3 --preload-file "${CMAKE_CURRENT_LIST_DIR}/assets@assets")
+	# miniaudio needs HEAPF32
+	add_link_options(-sUSE_GLFW=3 -sEXPORTED_RUNTIME_METHODS=HEAPF32 --preload-file "${CMAKE_CURRENT_LIST_DIR}/assets@assets" --shell-file "${CMAKE_CURRENT_LIST_DIR}/shell.html")
 	set(CMAKE_EXECUTABLE_SUFFIX ".html")
 endif ()
 
