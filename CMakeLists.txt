@@ -40,6 +40,8 @@ add_executable(SkillCheckSimulator
 	src/help.h
 	src/settings.cpp
 	src/settings.h
+	src/stats.cpp
+	src/stats.h
 )
 
 target_compile_features(SkillCheckSimulator PRIVATE cxx_std_11)

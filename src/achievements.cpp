@@ -1,8 +1,5 @@
-#include <fstream>
-
 #include <raylib.h>
 #include <raygui.h>
-#include <cstring>
 
 #include "achievements.h"
 #include "globals.h"
@@ -30,16 +27,7 @@ enum achievementtitle
 
 achievementscreen::achievementscreen(void)
 {
-	std::ifstream file("file.bin", std::ifstream::binary);
-
-	if (file.is_open())
-	{
-		file.read((char*)&scores, sizeof(scores));
-	}
-	else
-	{
-		std::memset(&scores, 0, sizeof(scores));
-	}
+	scores = LoadStats();
 
 	boolforachievements[get7000bp] = (scores.bloodpoints >= 7000);
 	boolforachievements[get32000bp] = (scores.bloodpoints >= 32000);
@@ -61,11 +49,7 @@ achievementscreen::achievementscreen(void)
 
 achievementscreen::~achievementscreen(void)
 {
-	std::ofstream file("file.bin", std::ofstream::binary);
-	if (file.is_open())
-	{
-		file.write((char*)&scores, sizeof(scores));
-	}
+	SaveStats(scores);
 }
 
 void achievementscreen::render()

@@ -1,10 +1,8 @@
 #include <raylib.h>
 #include <cmath>
-#include <fstream>
 #include <cfloat>
 #include <iostream>
 #include <raygui.h>
-#include <cstring>
 
 #include "globals.h"
 #include "gamestates.h"
@@ -23,17 +21,7 @@ skillcheckscreen::skillcheckscreen(void)
 	state.rotation = 0;
 	moveSkillCheck = false;
 
-	// TODO seralize into/outof json or ini?
-	std::ifstream file("file.bin", std::ifstream::binary);
-
-	if (file.is_open())
-	{
-		file.read((char*)&scores, sizeof(scores));
-	}
-	else
-	{
-		std::memset(&scores, 0, sizeof(scores)); //SETS ALL SCORE VARIABLES TO 0
-	}
+	scores = LoadStats();
 
 	state = {};
 	skillCheck = new GeneratorSkillCheck(state);
@@ -41,11 +29,7 @@ skillcheckscreen::skillcheckscreen(void)
 
 skillcheckscreen::~skillcheckscreen(void)
 {
-	std::ofstream file("file.bin", std::ofstream::binary);
-	if (file.is_open())
-	{
-		file.write((char*)&scores, sizeof(scores));
-	}
+	SaveStats(scores);
 	delete skillCheck;
 }
 
@@ -68,8 +52,8 @@ void skillcheckscreen::logic(void)
 
 	if (deletebuttonpressed)
 	{
-		std::remove("file.bin");
-		std::memset(&scores, 0, sizeof(scores));
+		DeleteStats();
+		scores = {};
 		gameMode = Generator;
 	}
 	
@@ -192,6 +176,7 @@ void skillcheckscreen::SkillCheckLogic(void)
 			state.rotation = 0;
 			spawnSkillcheckTimer = timer + GetRandomValue(1000, 2000) / 1000.0;
 			skillCheck->OnMiss();
+			SaveStats(scores);
 		}
 		else if (IsKeyPressed(KEY_SPACE) && moveSkillCheck)
 		{
@@ -215,6 +200,7 @@ void skillcheckscreen::SkillCheckLogic(void)
 				}
 				moveSkillCheck = false;
 			}
+			SaveStats(scores);
 			spawnSkillcheckTimer = timer + GetRandomValue(1000, 2000) / 1000.0;
 		}
 

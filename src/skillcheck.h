@@ -4,26 +4,8 @@
 #include "gamestates.h"
 #include "globals.h"
 #include "skillcheck_behavior.h"
+#include "stats.h"
 
-
-struct stats
-{
-	int bloodpoints;
-	int skillchecksmissed;
-	int maxcombo;
-	int skillchecksmissedinarow;
-	int combo;
-
-	int greatskillcheckhit;
-	int goodskillcheckhit;
-	int greatskillcheckhitinarow;
-	int goodskillcheckhitinarow;
-
-	int totalskillchecks;
-	int maxgreatskillcheckshitinarow;
-	//bool secretachievement;
-	// easter egg achievement - decide what to do later
-};
 
 class skillcheckscreen final: public gamestate
 {
