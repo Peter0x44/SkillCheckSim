@@ -17,6 +17,10 @@ private:
 
 	void SkillCheckLogic(void);
 
+	void ScoreGreat(void);
+	void ScoreGood(void);
+	void ScoreMiss(void);
+
 	Vector2 middle = { screenWidth / 2, screenHeight / 2 };
 
 	const Rectangle startbutton = { middle.x, 340, 100, 50 };

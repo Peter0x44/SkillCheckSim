@@ -138,6 +138,37 @@ void skillcheckscreen::render(void)
 	//DrawText(TextFormat("Timer: %lf", timer), 20, 20, 10, WHITE);
 }
 
+void skillcheckscreen::ScoreGreat(void)
+{
+	scores.bloodpoints += 2500 + scores.combo;
+	++scores.combo;
+	++scores.maxcombo;
+	++scores.greatskillcheckhit;
+	++scores.greatskillcheckhitinarow;
+
+	if (scores.maxgreatskillcheckshitinarow < scores.greatskillcheckhitinarow)
+	{
+		scores.maxgreatskillcheckshitinarow = scores.greatskillcheckhitinarow;
+	}
+}
+
+void skillcheckscreen::ScoreGood(void)
+{
+	scores.bloodpoints += 50 + scores.combo;
+	++scores.combo;
+	++scores.maxcombo;
+	++scores.goodskillcheckhit;
+	++scores.goodskillcheckhitinarow;
+	scores.greatskillcheckhitinarow = 0;
+}
+
+void skillcheckscreen::ScoreMiss(void)
+{
+	++scores.skillchecksmissed;
+	scores.greatskillcheckhitinarow = 0;
+	scores.combo = 0;
+}
+
 void skillcheckscreen::SkillCheckLogic(void)
 {
 	if (startbuttonpressed && !skillcheckactive)
@@ -165,6 +196,7 @@ void skillcheckscreen::SkillCheckLogic(void)
 			state.rotation = 0;
 			moveSkillCheck = true;
 			spawnSkillcheckTimer = DBL_MAX;
+			++scores.totalskillchecks;
 			PlaySound(skillCheckWarning);
 			skillCheck->GenZone();
 		}
@@ -176,6 +208,7 @@ void skillcheckscreen::SkillCheckLogic(void)
 			state.rotation = 0;
 			spawnSkillcheckTimer = timer + GetRandomValue(1000, 2000) / 1000.0;
 			skillCheck->OnMiss();
+			ScoreMiss();
 			SaveStats(scores);
 		}
 		else if (IsKeyPressed(KEY_SPACE) && moveSkillCheck)
@@ -185,18 +218,21 @@ void skillcheckscreen::SkillCheckLogic(void)
 			{
 				moveSkillCheck = false;
 				skillCheck->OnGreat();
+				ScoreGreat();
 			}
 			else if (state.rotation > state.goodZone.begin
 				&& state.rotation < state.goodZone.end)
 			{
 				moveSkillCheck = false;
 				skillCheck->OnGood();
+				ScoreGood();
 			}
 			else
 			{
 				if (moveSkillCheck)
 				{
 					skillCheck->OnMiss();
+					ScoreMiss();
 				}
 				moveSkillCheck = false;
 			}
